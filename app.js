@@ -243,11 +243,11 @@ document.addEventListener("click",async e=>{
 document.addEventListener("submit",async e=>{
   if(e.target.id!=="auth-form"||!window.DSA_AUTH)return;
   e.preventDefault();
+  const email=document.getElementById("auth-email")?.value?.trim();
+  const pass=document.getElementById("auth-pass")?.value;
+  const name=document.getElementById("auth-name")?.value?.trim();
   authBusy=true;authMsg=null;render();
   try{
-    const email=document.getElementById("auth-email")?.value?.trim();
-    const pass=document.getElementById("auth-pass")?.value;
-    const name=document.getElementById("auth-name")?.value?.trim();
     if(authMode==="invite"){
       const u=await window.DSA_AUTH.acceptInvite(inviteToken,pass);
       inviteToken=null;authMode="login";authBusy=false;
