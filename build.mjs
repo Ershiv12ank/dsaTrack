@@ -11,7 +11,8 @@ for (const file of ["index.html", "styles.css", "data.js", "app.js"]) {
 await build({
   entryPoints: ["src/auth.js"],
   bundle: true,
-  format: "esm",
+  format: "iife",
+  platform: "browser",
   minify: true,
   outfile: "dist/auth.js",
 });
