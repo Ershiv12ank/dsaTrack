@@ -4,7 +4,7 @@ import { build } from "esbuild";
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 
-for (const file of ["index.html", "styles.css", "data.js", "app.js"]) {
+for (const file of ["index.html", "styles.css", "data.js", "roadmap.js", "app.js"]) {
   cpSync(file, `dist/${file}`);
 }
 
